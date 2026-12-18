@@ -1,4 +1,5 @@
-name: .eas
+
+name: Saas Fleet App CI
 
 on:
   push:
@@ -8,21 +9,18 @@ on:
 permissions:
   account:
     role: developer
-    
+
 jobs:
-  build:
-    name: Build production apps with EAS
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+  build_android:
+    name: Build Android Production
+    type: build
+    params:
+      platform: android
+      profile: production
 
-      - name: Set up Expo and EAS CLI
-        uses: expo/expo-github-action@8.1.0
-        with:
-          expo-version: latest
-          eas-version: latest
-          token: ${{ secrets.EXPO_TOKEN }}
-
-      - name: Build all platforms
-        run: eas build --platform all --profile production --non-interactive
+  build_ios:
+    name: Build iOS Production
+    type: build
+    params:
+      platform: ios
+      profile: production
