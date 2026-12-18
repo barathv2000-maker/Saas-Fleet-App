@@ -6,8 +6,9 @@ on:
       - main
 
 permissions:
-  contents: read
-
+  account:
+    role: developer
+    
 jobs:
   build:
     name: Build production apps with EAS
